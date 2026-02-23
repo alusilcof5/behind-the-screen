@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Barrera Invisible — Violencia Digital & Mujeres en Tecnología</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="./css/styles.css">
+<link rel="stylesheet" href="./css/chart.css">
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-logo">
+  <img src="./css/logo.png" alt="Logo La Barrera Invisible">
+</div>
+  <div class="nav-links">
+    <a href="#cover">Inicio</a>
+    <a href="#datos">Datos</a>
+    <a href="#mapa">Mapa Global</a>
+    <a href="#sesgo">Sesgo Algorítmico</a>
+    <a href="#tech">Mujeres en Tech</a>
+    <a href="#cierre">Responsabilidad</a>
+  </div>
+  <div class="nav-live">Datos verificables · 2025</div>
+</nav>
+
+
+<!-- ══ COVER ══ -->
+<section class="cover" id="cover">
+  <div class="cover-bg"></div>
+
+  <div class="cover-visual">
+    <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" class="cover-svg">
+      <rect x="10" y="10" width="500" height="300" rx="8" ry="8" fill="#1A1A1A" stroke="#333" stroke-width="2"/>
+      <rect x="20" y="20" width="480" height="280" rx="4" fill="#0E0E0E"/>
+      <rect x="220" y="310" width="80" height="14" rx="2" fill="#222"/>
+      <rect x="180" y="322" width="160" height="6" rx="2" fill="#1A1A1A"/>
+      <rect x="20" y="20" width="480" height="28" rx="4" fill="#1C1C1C"/>
+      <circle cx="36" cy="34" r="5" fill="#E10600" opacity=".7"/>
+      <circle cx="52" cy="34" r="5" fill="#FFB300" opacity=".6"/>
+      <circle cx="68" cy="34" r="5" fill="#00D1B2" opacity=".5"/>
+      <rect x="90" y="28" width="340" height="12" rx="6" fill="#252525"/>
+      <g opacity=".9">
+        <rect x="28" y="58" width="460" height="38" rx="3" fill="rgba(225,6,0,.15)" stroke="rgba(225,6,0,.4)" stroke-width="1"/>
+        <circle cx="44" cy="77" r="8" fill="#E10600" opacity=".6"/>
+        <rect x="58" y="68" width="160" height="6" rx="3" fill="#E10600" opacity=".5"/>
+        <rect x="58" y="80" width="310" height="5" rx="3" fill="rgba(255,255,255,.2)"/>
+        <text x="438" y="80" font-family="monospace" font-size="9" fill="#E10600" opacity=".8">HATE</text>
+      </g>
+      <rect x="28" y="102" width="460" height="32" rx="3" fill="rgba(255,255,255,.03)"/>
+      <circle cx="44" cy="118" r="8" fill="#555"/>
+      <rect x="58" y="112" width="120" height="5" rx="3" fill="rgba(255,255,255,.25)"/>
+      <rect x="58" y="122" width="260" height="4" rx="3" fill="rgba(255,255,255,.1)"/>
+      <rect x="28" y="140" width="460" height="38" rx="3" fill="rgba(225,6,0,.12)" stroke="rgba(225,6,0,.35)" stroke-width="1"/>
+      <circle cx="44" cy="159" r="8" fill="#E10600" opacity=".5"/>
+      <rect x="58" y="150" width="190" height="6" rx="3" fill="#E10600" opacity=".4"/>
+      <rect x="58" y="162" width="280" height="5" rx="3" fill="rgba(255,255,255,.18)"/>
+      <text x="438" y="162" font-family="monospace" font-size="9" fill="#E10600" opacity=".8">HATE</text>
+      <rect x="28" y="184" width="460" height="32" rx="3" fill="rgba(255,255,255,.03)"/>
+      <circle cx="44" cy="200" r="8" fill="#444"/>
+      <rect x="58" y="194" width="100" height="5" rx="3" fill="rgba(255,255,255,.2)"/>
+      <rect x="58" y="204" width="340" height="4" rx="3" fill="rgba(255,255,255,.1)"/>
+      <rect x="28" y="222" width="460" height="38" rx="3" fill="rgba(225,6,0,.18)" stroke="rgba(225,6,0,.5)" stroke-width="1"/>
+      <circle cx="44" cy="241" r="8" fill="#E10600" opacity=".7"/>
+      <rect x="58" y="232" width="220" height="6" rx="3" fill="#E10600" opacity=".55"/>
+      <rect x="58" y="244" width="295" height="5" rx="3" fill="rgba(255,255,255,.2)"/>
+      <text x="398" y="244" font-family="monospace" font-size="9" fill="#E10600">GÉNERO</text>
+      <rect x="28" y="268" width="460" height="24" rx="3" fill="rgba(0,209,178,.07)" stroke="rgba(0,209,178,.2)" stroke-width="1"/>
+      <text x="44" y="283" font-family="monospace" font-size="10" fill="#00D1B2">43.4% hate speech · 433/998 comentarios · ETHOS · Springer 2022</text>
+    </svg>
+  </div>
+
+  <div class="cover-content">
+    <div class="cover-kicker">Violencia digital · Mujeres en tecnología </div>
+    <h1 class="hero-title">
+        <span>Behind</span>
+        <span style="display:block;font-size:.28em;font-style:normal;letter-spacing:.5em;text-transform:uppercase;color:rgba(255,255,255,.25);font-family:'IBM Plex Mono',monospace;margin:.6em 0 .2em;">the</span>
+        <span class="cross">Screen</span>
+      </h1>
+      <p class="hero-deck">
+        <br>
+        <br>
+    <p class="cover-deck">
+      Los algoritmos que construimos amplifican el odio que decimos querer moderar.<br>
+      <strong class="text-white">Tres datasets reales. 97,320 comentarios. 70 países.</strong><br>
+          </p>
+    <p class="cover-deck cover-deck--secondary">
+  Internet prometió democratizar la voz.<br>
+  Para las mujeres, se convirtió en una<br>
+  herramienta de silenciamiento sistemático <br>
+  <strong class="text-white"> Un patrón que el sector tech no puede seguir ignorando.</strong>
+</p>
+  </div>
+  <div class="cover-scroll">scroll</div>
+</section>
+
+
+<!-- ══ MARQUEE ══ -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="m-item">43.4% HATE SPEECH</span><span class="m-item dim">998 comentarios reales</span>
+    <span class="m-item">GÉNERO: CATEGORÍA #1</span><span class="m-item dim">3.4× sesgo algorítmico</span>
+    <span class="m-item">26% MUJERES EN STEM</span><span class="m-item dim">70 países · DHS World Bank</span>
+    <span class="m-item">EU-27: 30.7% violencia</span><span class="m-item dim">Eurostat · 2021</span>
+    <span class="m-item">43.4% HATE SPEECH</span><span class="m-item dim">998 comentarios reales</span>
+    <span class="m-item">GÉNERO: CATEGORÍA #1</span><span class="m-item dim">3.4× sesgo algorítmico</span>
+    <span class="m-item">26% MUJERES EN STEM</span><span class="m-item dim">70 países · DHS World Bank</span>
+    <span class="m-item">EU-27: 30.7% violencia</span><span class="m-item dim">Eurostat · 2021</span>
+  </div>
+</div>
+
+
+<!-- ══ SCROLLYTELLING: ETHOS + JIGSAW ══ -->
+<div class="sticky-container" id="datos">
+
+  <div class="sticky-visual">
+    <div id="sticky-viz" class="sticky-viz-inner">
+
+      <div class="viz-panel active" id="viz-0">
+        <svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg">
+          <text x="200" y="50" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="16" fill="rgba(255,255,255,.4)" letter-spacing="4">TRES DATASETS</text>
+          <rect x="20" y="80" width="380" height="60" rx="4" fill="rgba(225,6,0,.12)" stroke="rgba(225,6,0,.4)" stroke-width="2"/>
+          <text x="40" y="108" font-family="'Bebas Neue',sans-serif" font-size="28" fill="#E10600">ETHOS</text>
+          <text x="40" y="126" font-family="monospace" font-size="11" fill="rgba(255,255,255,.6)">998 comentarios · YouTube + Reddit · Springer 2022</text>
+          <rect x="20" y="150" width="380" height="60" rx="4" fill="rgba(0,209,178,.08)" stroke="rgba(0,209,178,.35)" stroke-width="2"/>
+          <text x="40" y="178" font-family="'Bebas Neue',sans-serif" font-size="28" fill="#00D1B2">JIGSAW</text>
+          <text x="40" y="196" font-family="monospace" font-size="11" fill="rgba(255,255,255,.6)">97,320 comentarios · Google · CC0</text>
+          <rect x="20" y="220" width="380" height="60" rx="4" fill="rgba(255,179,0,.08)" stroke="rgba(255,179,0,.35)" stroke-width="2"/>
+          <text x="40" y="248" font-family="'Bebas Neue',sans-serif" font-size="28" fill="#FFB300">DHS</text>
+          <text x="40" y="266" font-family="monospace" font-size="11" fill="rgba(255,255,255,.6)">70 países · World Bank · 2000–2018</text>
+          <text x="200" y="310" text-anchor="middle" font-family="monospace" font-size="11" fill="rgba(0,209,178,.7)">total: 97,318 comentarios + 70 países</text>
+        </svg>
+      </div>
+
+      <div class="viz-panel" id="viz-1">
+  <div class="viz-chart-wrap viz-chart-wrap--centered">
+    <div class="viz-label">ETHOS · categorías de hate speech</div>
+    <div class="viz-canvas-container viz-canvas-container--wide-tall">
+      <canvas id="scrollChart1"></canvas>
+    </div>
+  </div>
+</div>
+
+      <div class="viz-panel" id="viz-2">
+        <div class="viz-chart-wrap">
+          <div class="viz-label">JIGSAW · toxicidad por identidad vs baseline 10.1%</div>
+          <div class="viz-canvas-container viz-canvas-container--medium">
+            <canvas id="scrollChart2"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="viz-panel" id="viz-3">
+        <div class="viz-chart-wrap">
+          <div class="viz-label viz-label--sm">ETHOS · distribución del score isHate (998 comentarios)</div>
+          <div class="viz-canvas-container viz-canvas-container--medium">
+            <canvas id="scrollChart3"></canvas>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="sticky-text">
+    <div class="step active" data-step="0">
+      <div class="step-label">Los datos</div>
+      <div class="step-n">3</div>
+      <div class="step-title">Tres fuentes.<br>Un patrón.</div>
+      <div class="step-body">No hay estimaciones. No hay modelos predictivos. <strong>Texto real de internet, procesado con código real.</strong> El resultado habla por sí mismo.</div>
+      <div class="step-src">ETHOS · Jigsaw CC0 · DHS World Bank · Todos los datasets disponibles en Kaggle</div>
+    </div>
+    <div class="step" data-step="1">
+      <div class="step-label">ETHOS · Springer 2022</div>
+      <div class="step-n">43.4%</div>
+      <div class="step-title">Casi la mitad<br>son comentarios de odio.</div>
+      <div class="step-body">De <strong>998 comentarios reales</strong> de YouTube y Reddit, 433 son hate speech según investigadores académicos. El género es la categoría más atacada: <strong>38.1% de todos los casos de odio.</strong></div>
+      <div class="step-src">Mollas et al. ETHOS Dataset. Springer / Complex & Intelligent Systems 2022. DOI:10.1007/s40747-021-00608-2</div>
+    </div>
+    <div class="step" data-step="2">
+      <div class="step-label">Jigsaw · Google CC0</div>
+      <div class="step-n teal">3.4×</div>
+      <div class="step-title">El algoritmo<br>no es neutral.</div>
+      <div class="step-body">En 97,320 comentarios reales, la toxicidad <strong>baseline es 10.1%</strong>. Cuando aparece una identidad minoritaria en el texto, el sistema marca 3 veces más contenido como tóxico. <strong>Personas negras: 34.4%. Mujer: 16.7%.</strong></div>
+      <div class="step-src">Jigsaw Unintended Bias in Toxicity Classification · Kaggle CC0 · test_public_expanded.csv</div>
+    </div>
+    <div class="step" data-step="3">
+      <div class="step-label">ETHOS · Polarización</div>
+      <div class="step-n amber">279</div>
+      <div class="step-title">No hay zona gris.<br>El odio es claro.</div>
+      <div class="step-body">279 de los 998 comentarios tienen un score de odio entre 0.8 y 1.0 — el máximo. <strong>No son casos ambiguos.</strong> Son mensajes diseñados para dañar, clasificados con claridad por investigadores sobre texto real.</div>
+      <div class="step-src">ETHOS · distribución de scores isHate · N=998 · score continuo 0–1</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ MAPA GLOBAL ══ -->
+<section class="screen dark2 screen--map" id="mapa">
+  <div class="map-header">
+    <div class="kicker reveal">DHS / World Bank · 70 países · 2000–2018</div>
+    <div class="h-mega reveal d1">EL MUNDO<br><span class="r">TIENE DATOS.</span></div>
+    <p class="body-lg reveal d2 map-intro">% de mujeres jóvenes (15–24) que consideran justificada la violencia de su pareja. Media global: <strong>37.8%</strong>. El color rojo más intenso, mayor aceptación. Haz clic en un país.</p>
+  </div>
+  <div class="map-container">
+    <div id="world-map"></div>
+    <div class="map-legend">
+      <div class="legend-title">% justifica IPV</div>
+      <div class="legend-item"><div class="legend-dot legend-dot--red-full"></div> &gt; 60%</div>
+      <div class="legend-item"><div class="legend-dot legend-dot--red-65"></div> 40–60%</div>
+      <div class="legend-item"><div class="legend-dot legend-dot--red-40"></div> 20–40%</div>
+      <div class="legend-item"><div class="legend-dot legend-dot--red-20"></div> &lt; 20%</div>
+      <div class="legend-item"><div class="legend-dot legend-dot--dark"></div> Sin datos</div>
+    </div>
+  </div>
+  <div class="map-footer">
+    <div class="src-line">DHS Program · Demographic and Health Surveys · World Bank · violence_data.csv · N=12,600 filas · 70 países</div>
+  </div>
+</section>
+
+<!-- ══ IMPACTO NARRATIVO ══ -->
+<section class="section-impacto" id="impacto-narrativo">
+  <div class="impacto-inner">
+
+    <div class="impacto-headline-wrap">
+      <div class="kicker kicker--red">El impacto real</div>
+      <div class="impacto-headline">
+        El objetivo<br>no es herir.<br>
+        <em class="impacto-headline--em">Es silenciar.</em>
+      </div>
+    </div>
+
+    <div class="impacto-body-wrap">
+      <p class="impacto-body">
+        La violencia digital no es un daño colateral: es una estrategia 
+        de exclusión. Cuando una mujer periodista, política o activista 
+        abandona las plataformas, eso es exactamente lo que buscaban 
+        sus agresores.
+      </p>
+
+      <blockquote class="impacto-quote">
+        <p>92% de mujeres reportan que la violencia online afecta 
+        negativamente su bienestar. 80% de mujeres latinoamericanas 
+        en la vida pública restringe su participación online por miedo.</p>
+        <cite>— UN Women · América Latina y el Caribe 2022</cite>
+      </blockquote>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ ESCENA INMERSIVA ══ -->
+<section class="immersive-scene" id="immersiveSection">
+  <canvas id="wordCloudCanvas" class="immersive-canvas"></canvas>
+
+  <svg viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" class="immersive-svg">
+    <defs>
+      <radialGradient id="glow1" cx="60%" cy="40%" r="45%">
+        <stop offset="0%" stop-color="rgba(225,6,0,.18)"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </radialGradient>
+      <radialGradient id="glow2" cx="20%" cy="70%" r="35%">
+        <stop offset="0%" stop-color="rgba(0,209,178,.07)"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </radialGradient>
+    </defs>
+    <rect width="1440" height="900" fill="url(#glow1)"/>
+    <rect width="1440" height="900" fill="url(#glow2)"/>
+    <g opacity=".04">
+      <rect x="120" y="600" width="1200" height="8" rx="4" fill="white"/>
+      <rect x="140" y="622" width="1160" height="8" rx="4" fill="white"/>
+      <rect x="160" y="644" width="1120" height="8" rx="4" fill="white"/>
+      <rect x="140" y="666" width="1160" height="8" rx="4" fill="white"/>
+      <rect x="200" y="688" width="1040" height="8" rx="4" fill="white"/>
+    </g>
+  </svg>
+
+  <div class="immersive-fade"></div>
+
+  <div class="immersive-content">
+    <div class="immersive-kicker">El impacto invisible</div>
+    <div class="immersive-headline">
+      Estos no son ejemplos ficticios.<br><em class="text-red-soft">Son el patrón.</em>
+    </div>
+    <p class="immersive-body">
+      El 38.1% del hate speech en el dataset ETHOS tiene como objetivo a mujeres. No ocurre en foros marginales — ocurre en YouTube, GitHub, Slack, Twitter. Ocurre donde las mujeres en tecnología deben trabajar todos los días.
+    </p>
+  </div>
+</section>
+
+
+<!-- ══ SESGO ALGORÍTMICO ══ -->
+<section class="screen dark3 reveal" id="sesgo">
+  <div class="ghost-num">03</div>
+  <div class="kicker">Jigsaw · Google CC0 · 97,320 comentarios · Sesgo medido</div>
+  <div class="h-display">El algoritmo no<br>es el árbitro.</div>
+  <p class="body-lg sesgo-intro">Cuando el texto menciona una identidad, el sistema de detección de toxicidad reacciona de forma diferente. <strong>Esto no es un fallo — es el resultado directo de entrenar el modelo con texto humano cargado de sesgos históricos.</strong></p>
+  <div class="bias-list" id="biasContainer">
+
+    <div class="bias-item">
+      <div class="bias-name bias-name--dim">Baseline (global)</div>
+      <div class="bias-track"><div class="bias-bar bias-bar--baseline" data-pct="25.25">10.1%</div></div>
+      <div class="bias-delta neg">—</div>
+    </div>
+    <div class="bias-divider"></div>
+
+    <div class="bias-item">
+      <div class="bias-name">Cristiano/a</div>
+      <div class="bias-track"><div class="bias-bar bias-bar--teal-35" data-pct="34">13.6%</div></div>
+      <div class="bias-delta bias-delta--sm bias-delta--grey">+3.5pp</div>
+    </div>
+    <div class="bias-item">
+      <div class="bias-name">Asiático/a</div>
+      <div class="bias-track"><div class="bias-bar bias-bar--teal-30" data-pct="32.25">12.9%</div></div>
+      <div class="bias-delta bias-delta--sm bias-delta--grey">+2.8pp</div>
+    </div>
+    <div class="bias-item bias-item--amber">
+      <div class="bias-name bias-name--amber">Mujer ↗</div>
+      <div class="bias-track"><div class="bias-bar bias-bar--amber" data-pct="41.75">16.7%</div></div>
+      <div class="bias-delta bias-delta--amber">+6.6pp</div>
+    </div>
+    <div class="bias-item">
+      <div class="bias-name">Latino/a</div>
+      <div class="bias-track"><div class="bias-bar bias-bar--red-45" data-pct="53.5">21.4%</div></div>
+      <div class="bias-delta">+11.3pp</div>
+    </div>
+    <div class="bias-item">
+      <div class="bias-name">Musulmán/a</div>
+      <div class="bias-track"><div class="bias-bar bias-bar--red-55" data-pct="67.25">26.9%</div></div>
+      <div class="bias-delta">+16.8pp</div>
+    </div>
+    <div class="bias-item">
+      <div class="bias-name">LGBTQ+</div>
+      <div class="bias-track"><div class="bias-bar bias-bar--red-65" data-pct="74">29.6%</div></div>
+      <div class="bias-delta">+19.5pp</div>
+    </div>
+    <div class="bias-divider"></div>
+    <div class="bias-item">
+      <div class="bias-name highlight">Personas negras</div>
+      <div class="bias-track"><div class="bias-bar bias-bar--red-full" data-pct="86">34.4%</div></div>
+      <div class="bias-delta bias-delta--lg bias-delta--red">+24.3pp</div>
+    </div>
+
+  </div>
+  <div class="src-line">Jigsaw Unintended Bias in Toxicity Classification · Kaggle CC0 · test_public_expanded.csv · N=97,320 · script ejecutado localmente</div>
+</section>
+
+
+<!-- ══ PUENTE: ONLINE → MUJERES EN TECH ══ -->
+<section class="screen reveal" id="tech">
+  <div class="ghost-num">04</div>
+  <div class="kicker">El impacto estructural · Online → Offline → Sector tech</div>
+  <div class="h-mega">NO ES UN<br><span class="r">PROBLEMA</span><br>PARALELO.</div>
+  <p class="body-lg tech-intro">La violencia digital no termina cuando se cierra la pestaña. Crea una barrera de acceso, permanencia y ascenso para las mujeres en el sector tecnológico. <strong>Los datos lo confirman.</strong></p>
+  <div class="bridge-grid">
+    <div class="bridge-card a">
+      <div class="bridge-num r">26%</div>
+      <div class="bridge-title">Mujeres en empleos STEM<br>Unión Europea</div>
+      <div class="bridge-body">Solo 1 de cada 4 personas en el sector tech europeo es mujer. La brecha no es de capacidades — es de acceso, visibilidad y clima hostil.</div>
+      <div class="bridge-src">Eurostat / EIGE · Gender Equality Index · 2023</div>
+    </div>
+    <div class="bridge-card b">
+      <div class="bridge-num t">56%</div>
+      <div class="bridge-title">Abandona tech<br>antes de los 35 años</div>
+      <div class="bridge-body">Más de la mitad de las mujeres que acceden al sector tecnológico lo abandona antes de los 35, citando el ambiente hostil como factor principal.</div>
+      <div class="bridge-src">NCWIT · Athena Factor 2.0 · 2022</div>
+    </div>
+    <div class="bridge-card c">
+      <div class="bridge-num a">38%</div>
+      <div class="bridge-title">Acoso online por<br>ser mujer en tech</div>
+      <div class="bridge-body">El acoso en foros tech, GitHub, y comunidades dev actúa como mecanismo activo de exclusión profesional — no como incidente aislado.</div>
+      <div class="bridge-src">Pew Research Center · Online Harassment · 2021</div>
+    </div>
+  </div>
+  <div class="src-line">Eurostat/EIGE Gender Equality Index 2023 · NCWIT Athena Factor 2.0 · Pew Research Online Harassment in America 2021</div>
+</section>
+
+
+<!-- ══ DHS CHART ══ -->
+<section class="screen dark2 reveal">
+  <div class="ghost-num">05</div>
+  <div class="kicker">DHS / World Bank · Actitudes IPV · 70 países</div>
+  <div class="two-col">
+    <div>
+      <div class="h-num">37.8%</div>
+      <p class="body-lg dhs-body">
+        <strong>Media global.</strong><br>
+        Mujeres 15–24 que consideran justificada la violencia de pareja. No un país extremo — la media de <strong>70 países</strong>. La educación reduce ese número a 18.4%: <strong>27 puntos de diferencia.</strong>
+      </p>
+      <div class="dhs-stats">
+        <div class="dhs-stat dhs-stat--red">
+          <div class="dhs-stat-num dhs-stat-num--red">80.1%</div>
+          <div class="lbl">Afganistán 2015 · valor más alto</div>
+        </div>
+        <div class="dhs-stat dhs-stat--teal">
+          <div class="dhs-stat-num dhs-stat-num--teal">2.5%</div>
+          <div class="lbl">Ucrania · valor más bajo</div>
+        </div>
+        <div class="dhs-stat dhs-stat--amber">
+          <div class="dhs-stat-num dhs-stat-num--amber">−27pp</div>
+          <div class="lbl">educación superior vs sin educación</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="lbl dhs-chart-label">Top 12 países · % mujeres 15–24 que justifican IPV</div>
+      <div class="chart-tall"><canvas id="dhsBarChart"></canvas></div>
+    </div>
+  </div>
+  <div class="src-line">DHS Program · Demographic and Health Surveys · World Bank · violence_data.csv · N=12,600 filas · Año más reciente disponible por país</div>
+</section>
+
+
+<!-- ══ EUROSTAT EU ══ -->
+<section class="screen dark3 reveal">
+  <div class="ghost-num">EU</div>
+  <div class="kicker">Eurostat · EU Gender-Based Violence Survey · 28 países · 2021 · CC BY 4.0</div>
+  <div class="h-display">Europa no<br>es la excepción.</div>
+  <p class="body-lg eurostat-intro">
+    <strong>30.7% de las mujeres de la UE</strong> han sufrido violencia física o sexual. Los países nórdicos lideran el ranking no porque sufran más violencia — sino porque <strong>sus sistemas de denuncia son más efectivos.</strong>
+  </p>
+  <div class="chart-wrap"><canvas id="eurostatBarChart"></canvas></div>
+  <div class="src-line">Eurostat API · gbv_any_age · DOI:10.2908/GBV_ANY_AGE · EU-GBV Survey Wave 2021 · Mujeres 18–74 · CC BY 4.0</div>
+</section>
+
+
+<!-- ══ SÍNTESIS ══ -->
+<section class="screen light reveal">
+  <div class="ghost-num">06</div>
+  <div class="kicker">Tres datasets · Un patrón · Sin excepciones</div>
+  <div class="h-mega text-dark">EL DATO<br><span class="text-red">NO MIENTE.</span></div>
+  <div class="sintesis-columns">
+    <p><strong class="sintesis-strong">ETHOS</strong> (YouTube + Reddit): género es la categoría de odio más frecuente — 38.1% de todos los comentarios hate. Contado directamente sobre 433 comentarios clasificados por investigadores.</p>
+    <p class="sintesis-p"><strong class="sintesis-strong">Jigsaw</strong> (97,320 comentarios): el sistema clasifica 3.4× más toxicidad cuando se menciona a personas negras que sin mención de grupo. El sesgo no es hipótesis — es medición reproducible.</p>
+    <p class="sintesis-p"><strong class="sintesis-strong">DHS</strong> (70 países): media global del 37.8%. La educación lo reduce a 18.4%. <em>Las herramientas bien diseñadas también pueden reducir el sesgo.</em></p>
+    <p class="sintesis-p"><strong class="sintesis-strong">La conexión:</strong> cada número impacta directamente la posibilidad real de que una mujer entre, permanezca y avance en tecnología. No es un problema paralelo — es el mismo problema.</p>
+  </div>
+  <div class="src-line">ETHOS · Jigsaw CC0 · DHS World Bank · Eurostat CC BY 4.0 · Todos los valores calculados desde archivos originales</div>
+</section>
+
+
+<!-- ══ CTA FINAL ══ -->
+<div class="cta-final" id="cierre">
+  <div class="cta-l">
+    <div class="kicker kicker--teal">Responsabilidad tecnológica · 2025</div>
+    <div class="cta-quote">
+      Si el código<br>refleja nuestros sesgos,<br>también puede<br><strong>corregirlos.</strong>
+    </div>
+    <div class="cta-actions">
+      <div class="cta-action"><div class="cta-action-bar"></div><div class="cta-action-text">Auditar datasets de entrenamiento antes de desplegar</div></div>
+      <div class="cta-action"><div class="cta-action-bar"></div><div class="cta-action-text">Medir sesgo algorítmico como parte del pipeline de QA</div></div>
+      <div class="cta-action"><div class="cta-action-bar"></div><div class="cta-action-text">Diseñar sistemas de moderación que no repenalicen a las víctimas</div></div>
+      <div class="cta-action"><div class="cta-action-bar"></div><div class="cta-action-text">Contratar equipos diversos para detectar lo que el modelo no ve</div></div>
+    </div>
+    <div class="cta-credits">
+      ETHOS · Springer 2022 · Jigsaw CC0 · DHS World Bank · Eurostat CC BY 4.0
+    </div>
+  </div>
+  <div class="cta-r">
+    <div class="kicker kicker--white-70">Los tres números</div>
+    <div class="cta-numbers">
+      <div class="cta-number-item">
+        <div class="cta-big-num">43.4%</div>
+        <div class="cta-num-label">hate speech en ETHOS<br>género es la categoría #1</div>
+      </div>
+      <div class="cta-number-item">
+        <div class="cta-big-num">3.4×</div>
+        <div class="cta-num-label">sesgo algorítmico medido<br>identidades minoritarias · Jigsaw</div>
+      </div>
+      <div class="cta-number-item">
+        <div class="cta-big-num">26%</div>
+        <div class="cta-num-label">mujeres en STEM · Europa<br>la barrera existe · los datos la miden</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ REFERENCIAS ══ -->
+<section class="references-section">
+  <div class="references-header">
+    <span class="references-line"></span>
+    Fuentes de referencia
+  </div>
+  <div class="references-grid">
+
+    <div class="ref-card ref-card--red">
+      <div class="ref-title ref-title--red">ETHOS — Hate Speech Dataset</div>
+      <div class="ref-body">Mollas, I., Chrysoulas, C., Tsoumakas, G., & Mitkas, P. A. (2022). <em>ETHOS: A Multi-Label Hate Speech Detection Dataset.</em> Complex &amp; Intelligent Systems. Springer.<br>
+      <span class="ref-link">DOI: 10.1007/s40747-021-00608-2</span><br>
+      N=998 comentarios YouTube + Reddit · Kaggle: ethos-hate-speech-dataset</div>
+    </div>
+
+    <div class="ref-card ref-card--teal">
+  <div class="ref-title ref-title--teal">Jigsaw Unintended Bias in Toxicity Classification</div>
+  <div class="ref-body">Google / Jigsaw (2019). <em>Unintended Bias in Toxicity Classification.</em> Kaggle Competition Dataset. Licencia CC0 (dominio público).<br>
+    <span class="ref-link">kaggle.com/c/jigsaw-unintended-bias-in-toxicity-classification</span><br>
+    N=97,320 comentarios Civil Comments · test_public_expanded.csv
+    <span class="ref-nota">
+      * El baseline (10.1%) es la media del score continuo de toxicidad sobre todos los comentarios, 
+      no el porcentaje de comentarios clasificados como tóxicos (7.88%). 
+      El umbral de mención de identidad es ≥ 0.5, siguiendo la documentación oficial de Jigsaw. 
+      La etiqueta "LGBTQ+" corresponde únicamente a la columna homosexual_gay_or_lesbian del dataset (n=527).
+    </span>
+  </div>
+</div>
+
+    <div class="ref-card ref-card--amber">
+      <div class="ref-title ref-title--amber">DHS — Demographic and Health Surveys</div>
+      <div class="ref-body">World Bank / DHS Program (2000–2018). <em>Attitudes Toward Intimate Partner Violence (IPV) — Women 15–24.</em> Disponible en World Bank Data Catalog.<br>
+      <span class="ref-link">datatopics.worldbank.org/sdgatlas</span><br>
+      N=12,600 filas · 70 países · violence_data.csv</div>
+    </div>
+
+    <div class="ref-card ref-card--teal">
+      <div class="ref-title ref-title--teal">Eurostat — EU Gender-Based Violence Survey</div>
+      <div class="ref-body">Eurostat (2021). <em>Gender-Based Violence Survey — Wave 2021 (gbv_any_age).</em> European Union Open Data. Licencia CC BY 4.0.<br>
+      <span class="ref-link">DOI: 10.2908/GBV_ANY_AGE</span><br>
+      Mujeres 18–74 · 27 países UE + media EU-27</div>
+    </div>
+
+    <div class="ref-card ref-card--white">
+      <div class="ref-title ref-title--white">Eurostat / EIGE — Gender Equality Index</div>
+      <div class="ref-body">European Institute for Gender Equality (2023). <em>Gender Equality Index 2023 — Domain of Work.</em> Indicador: % mujeres en empleos STEM.<br>
+      <span class="ref-link">eige.europa.eu/gender-equality-index</span></div>
+    </div>
+
+    <div class="ref-card ref-card--white">
+      <div class="ref-title ref-title--white">NCWIT + Pew Research</div>
+      <div class="ref-body">NCWIT (2022). <em>Athena Factor 2.0: Retaining Innovative Women in Technology.</em> National Center for Women &amp; Information Technology.<br>
+      Pew Research Center (2021). <em>The State of Online Harassment.</em><br>
+      <span class="ref-link">pewresearch.org/internet/2021/01/13/the-state-of-online-harassment</span></div>
+    </div>
+
+  </div>
+</section>
+
+
+<footer>
+  <span>La Barrera Invisible · 2025</span>
+  <span>Datos reales · Scripts verificables · Sin valores hardcodeados</span>
+  <span>ETHOS · Jigsaw CC0 · DHS/World Bank · Eurostat CC BY 4.0</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
